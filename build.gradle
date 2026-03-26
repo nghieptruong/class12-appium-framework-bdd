@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.automation'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("io.appium:java-client:9.4.0")
+    implementation("org.seleniumhq.selenium:selenium-java:4.33.0")
+    implementation("org.testng:testng:7.11.0")
+    implementation("com.aventstack:extentreports:5.1.2")
+    implementation("org.apache.logging.log4j:log4j-core:2.25.3")
+    implementation("org.apache.logging.log4j:log4j-api:2.25.3")
+    implementation("org.apache.poi:poi:5.5.1")
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+
+    implementation("io.cucumber:cucumber-java:7.28.1")
+    implementation("io.cucumber:cucumber-testng:7.28.1")
+    implementation("tech.grasshopper:extentreports-cucumber7-adapter:1.14.0")
+}
+
+compileJava.options.encoding = 'UTF-8'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useTestNG() {
+        useDefaultListeners = true //dùng để tạo report testNG
+        outputDirectory = file("$projectDir/test_output") // folder chứa testNG report
+    }
+
+    testLogging {
+        showStandardStreams = true // Makes standard streams (stdout/stderr) visible in the console
+        // Other logging options can be configured here
+         events "started", "passed", "skipped", "failed", "standardOut", "standardError" // Explicitly list events
+    }
+}
